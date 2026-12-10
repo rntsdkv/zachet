@@ -19,6 +19,29 @@ iOS 17+, SwiftUI + SwiftData. Только iPhone, тёмная тема. Арх
 
 С бесплатным Apple ID сборка живёт 7 дней — потом просто снова нажать ▶︎ в Xcode (данные сохранятся).
 
+## Тесты
+
+Юнит-таргет **ZachetTests** (хост-приложение, Swift Testing) покрывает ядро расчёта — `GradeMath`, `Rounding`, `ClassLink`:
+
+```bash
+xcodebuild test -project Zachet.xcodeproj -scheme Zachet \
+  -destination 'platform=iOS Simulator,name=iPhone 17'
+```
+
+Схема `Zachet` общая (в git), поэтому клон + эта команда = воспроизводимый прогон. Результаты последнего прогона — в [demo/test-summary.md](../demo/test-summary.md).
+
+Правило: любое изменение в `GradeMath.swift` требует прогона тестов; тесты стратехии — на объектах в in-memory `ModelContainer`, без UI.
+
+## Пересъёмка демо-скриншотов
+
+Скриншоты в `demo/screenshots/` — только синтетические данные. Повтор:
+
+1. Поднять локальный сервер с фиктурой: `cd demo/fixtures && python3 -m http.server 8014 --bind 127.0.0.1`.
+2. Собрать и поставить Debug-сборку на симулятор, дать приложению ссылку: `xcrun simctl spawn booted defaults write com.renatsadykov.zachet scheduleURL "http://127.0.0.1:8014/demo-schedule.ics"`.
+3. Запускать с флагами `-skipOnboarding YES -noNotificationPrompt YES -demoGrades YES -startTab N [-calendarMode …]` и снимать `xcrun simctl io booted screenshot …`.
+
+Флаг `noNotificationPrompt` передавать при **каждом** запуске серии, иначе зависший системный запрос уведомлений будет перекрывать кадры.
+
 ## Структура кода
 
 ```

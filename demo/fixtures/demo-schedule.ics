@@ -1,0 +1,90 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Zachet Demo//RU
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Демо-расписание (синтетика)
+BEGIN:VEVENT
+UID:demo-zachet-001
+DTSTART;TZID=Europe/Moscow:20261208T090000
+DTEND;TZID=Europe/Moscow:20261208T103000
+SUMMARY:Проектирование веб-приложений · Лекция · Иванов И.И.
+LOCATION:кампус «Яуза», ауд. 101
+END:VEVENT
+BEGIN:VEVENT
+UID:demo-zachet-002
+DTSTART;TZID=Europe/Moscow:20261208T110000
+DTEND;TZID=Europe/Moscow:20261208T123000
+SUMMARY:Искусственный интеллект в мультимедиа · Практика · Петрова А.А.
+LOCATION:кампус «Воробьёвы горы», каб. 512
+END:VEVENT
+BEGIN:VEVENT
+UID:demo-zachet-003
+DTSTART;TZID=Europe/Moscow:20261209T090000
+DTEND;TZID=Europe/Moscow:20261209T103000
+SUMMARY:Дискретная математика (рус) · Семинар · Сидоров С.С.
+LOCATION:кампус «Яуза», ауд. 210
+END:VEVENT
+BEGIN:VEVENT
+UID:demo-zachet-004
+DTSTART;TZID=Europe/Moscow:20261209T123000
+DTEND;TZID=Europe/Moscow:20261209T140000
+SUMMARY:Проектирование веб-приложений · Семинар · Иванов И.И.
+LOCATION:онлайн
+END:VEVENT
+BEGIN:VEVENT
+UID:demo-zachet-005
+DTSTART;TZID=Europe/Moscow:20261210T090000
+DTEND;TZID=Europe/Moscow:20261210T103000
+SUMMARY:Искусственный интеллект в мультимедиа · Научно-исследовательский семинар · Петрова А.А.
+LOCATION:кампус «Воробьёвы горы», каб. 509
+END:VEVENT
+BEGIN:VEVENT
+UID:demo-zachet-006
+DTSTART;TZID=Europe/Moscow:20261210T110000
+DTEND;TZID=Europe/Moscow:20261210T123000
+SUMMARY:Английский язык (англ) · Практика · Smith J.
+LOCATION:каб. 318
+END:VEVENT
+BEGIN:VEVENT
+UID:demo-zachet-007
+DTSTART;TZID=Europe/Moscow:20261210T183000
+DTEND;TZID=Europe/Moscow:20261210T200000
+SUMMARY:Проектирование веб-приложений · Контроль · Иванов И.И.
+LOCATION:каб. 415
+END:VEVENT
+BEGIN:VEVENT
+UID:demo-zachet-008
+DTSTART;TZID=Europe/Moscow:20261211T090000
+DTEND;TZID=Europe/Moscow:20261211T103000
+SUMMARY:Дискретная математика · Лекция · Сидоров С.С.
+LOCATION:кампус «Яуза», ауд. 101
+END:VEVENT
+BEGIN:VEVENT
+UID:demo-zachet-009
+DTSTART;TZID=Europe/Moscow:20261211T123000
+DTEND;TZID=Europe/Moscow:20261211T140000
+SUMMARY:Теория вероятностей · Семинар · Кузнецова Е.В.
+LOCATION:кампус «Гагаринский», ауд. 1102
+END:VEVENT
+BEGIN:VEVENT
+UID:demo-zachet-010
+DTSTART;TZID=Europe/Moscow:20261212T090000
+DTEND;TZID=Europe/Moscow:20261212T103000
+SUMMARY:Искусственный интеллект в мультимедиа · Практика · Петрова А.А.
+LOCATION:кампус «Воробьёвы горы», каб. 512
+END:VEVENT
+BEGIN:VEVENT
+UID:demo-zachet-011
+DTSTART;TZID=Europe/Moscow:20261212T110000
+DTEND;TZID=Europe/Moscow:20261212T123000
+SUMMARY:Проектирование веб-приложений · Показ работ · Иванов И.И.
+LOCATION:кампус «Технопарк», аудитория на входе
+END:VEVENT
+BEGIN:VEVENT
+UID:demo-zachet-012
+DTSTART;TZID=Europe/Moscow:20261214T100000
+DTEND;TZID=Europe/Moscow:20261214T113000
+SUMMARY:Теория вероятностей · Консультация · Кузнецова Е.В.
+LOCATION:онлайн
+END:VEVENT
+END:VCALENDAR

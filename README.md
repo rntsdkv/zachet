@@ -3,9 +3,9 @@
 **Личный трекер учёбы для iPhone.** Расписание подгружается из HSE App, задачи и сдачи всегда под рукой, а по каждому предмету видно, **сколько нужно набрать, чтобы закрыться**, — уже сейчас, а не в конце модуля.
 
 <div style="display: flex; gap: 12px;">
-   <img src="docs/screenshots/task-settings-2.png" alt="Настройки задания" width="180" />
-   <img src="docs/screenshots/calendar-today.png" alt="Календарь" width="180" />
-   <img src="docs/screenshots/course-score.png" alt="Предмет" width="180" />
+   <img src="demo/screenshots/today.png" alt="Сегодня" width="180" />
+   <img src="demo/screenshots/calendar-week.png" alt="Календарь" width="180" />
+   <img src="demo/screenshots/course-score.png" alt="Предмет" width="180" />
 </div>
 
 ## Зачем
@@ -35,18 +35,51 @@
 - **Резервная копия** одним файлом: экспорт и импорт из настроек
 - Работает **офлайн**, данные не покидают устройство
 
-→ Подробно обо всём этом — в [Возможностях](docs/FEATURES.md).
+→ Подробно обо всём — в [Возможностях](docs/FEATURES.md). Демо-скриншоты и итоги проверок — в [demo/](demo/).
 
-## Быстрый старт
+## Версии
 
-1. Установите приложение (сборка из Xcode на свой iPhone — см. [Для разработчиков](docs/DEVELOPMENT.md#поставить-на-iphone)).
-2. Пройдите онбординг — там подсказано, как получить ссылку на расписание: **HSE App → календарь iCloud → «Публичный календарь» → «Поделиться ссылкой»**.
-3. Вставьте ссылку — пары подтянутся, а предметы можно будет добавить в один тап.
-4. Внесите формулы оценивания из силлабуса — и прогноз заработает.
+|            |                                                                     |
+| ---------- | ------------------------------------------------------------------- |
+| Приложение | v1.0 (1)                                                            |
+| Платформа  | iOS 17+ · iPhone · только тёмная тема                               |
+| Стек       | Swift · SwiftUI · SwiftData, **ноль сторонних зависимостей**        |
+| Сборка     | Xcode 26.6 (проверялось на этой версии; проект создан в Xcode 26.0) |
 
-Можно начать и без расписания: задачи и предмет с оценками работают сами по себе.
+## Запуск с чистой копии
 
-## Документация
+```bash
+git clone https://github.com/rntsdkv/zachet.git
+cd zachet
+open Zachet.xcodeproj        # Xcode → схема Zachet → ▶︎ на симуляторе
+```
 
-- [Возможности](docs/FEATURES.md) — что умеет приложение, по каждому экрану
-- [Для разработчиков](docs/DEVELOPMENT.md) — сборка, структура кода, отладка
+Приложение офлайнное: на первом запуске — онбординг, дальше можно «Настроить позже» и работать с нулём данных; расписание подключается ссылкой из HSE App (инструкция в онбординге). Демо-оценки для изучения UI: Edit Scheme → Run → Arguments → `-demoGrades YES -skipOnboarding YES`.
+
+### Тесты
+
+```bash
+xcodebuild test -project Zachet.xcodeproj -scheme Zachet \
+  -destination 'platform=iOS Simulator,name=iPhone 17'
+```
+
+23 автотеста ядра расчёта (`ZachetTests/`) — последний прогон и self-tests: [demo/test-summary.md](demo/test-summary.md). На macOS без полного Xcode (только CommandLineTools) добавьте `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`.
+
+### Поставить себе на iPhone
+
+Пошагово — в [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#поставить-на-iphone) (бесплатный Apple ID, подпись 7 дней).
+
+## Репозиторий
+
+```
+Zachet/               — код приложения (SwiftUI + SwiftData)
+ZachetTests/          — юнит-тесты ядра (GradeMath, округление, дедлайны)
+docs/                 — ТЗ, возможности, разработчикам, архитектура,
+                        приёмка, журнал использования ИИ
+demo/                 — скриншоты, fixtures, итог проверок
+```
+
+- [docs/architecture.md](docs/architecture.md) — модули, поток данных, альтернативы решений
+- [docs/acceptance.md](docs/acceptance.md) — сценарии приёмки: основной путь и ошибки
+- [docs/ai-usage.md](docs/ai-usage.md) — что делал ИИ, как проверялось
+- [docs/TZ.md](docs/TZ.md) — спецификация v1
