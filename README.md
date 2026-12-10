@@ -2,9 +2,11 @@
 
 **Личный трекер учёбы для iPhone.** Расписание подгружается из HSE App, задачи и сдачи всегда под рукой, а по каждому предмету видно, **сколько нужно набрать, чтобы закрыться**, — уже сейчас, а не в конце модуля.
 
-<img src="docs/screenshots/task-settings-2.png" alt="Настройки задания" width="250" />
-<img src="docs/screenshots/calendar-today.png" alt="Календарь" width="250" />
-<img src="docs/screenshots/course-score.png" alt="Предмет" width="250" />
+<div style="display: flex; gap: 12px;">
+   <img src="docs/screenshots/task-settings-2.png" alt="Настройки задания" width="180" />
+   <img src="docs/screenshots/calendar-today.png" alt="Календарь" width="180" />
+   <img src="docs/screenshots/course-score.png" alt="Предмет" width="180" />
+</div>
 
 ## Зачем
 
